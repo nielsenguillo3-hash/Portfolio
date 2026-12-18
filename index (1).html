@@ -157,32 +157,31 @@ nav .btn{min-height:42px;padding:0 18px}
 <div class="rv">
 <span class="kick">About me</span>
 <h2>Code with a <span class="gt">purpose</span></h2>
-<p>I'm Nielsen Guillo, a fourth-year BSIT student (section 4-3) at the University of Batangas. I like understanding a problem end to end: mapping how data moves through a system, building the parts people interact with, and learning how to run it reliably in the cloud.</p>
-<p>Right now I'm documenting a smart-pass system for my thesis and preparing for the AWS Solutions Architect – Associate exam. I'm looking for an OJT where I can learn from a real team and ship real work.</p>
+<p>I'm Nielsen Guillo, a fourth-year BSIT student at the University of Batangas. I like understanding a problem end to end: mapping how data moves through a system, building the parts people interact with, and learning how to run it reliably in the cloud.</p>
 <div class="tl">
-<div class="ed glass"><b>BS Information Technology</b><time>Present</time><span>University of Batangas · 4th year, section 4-3</span></div>
+<div class="ed glass"><b>BS Information Technology</b><time>Present</time><span>University of Batangas · 4th year</span></div>
 <div class="ed glass"><b>Senior High School</b><time>ICT Strand</time><span>Asian Institute of Computer Studies · Information and Communications Technology (ICT)</span></div>
 </div>
 </div>
 </div></section>
 
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css">
 <style>
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
-.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--edge);background:var(--glass);color:var(--mute);font:600 14.5px Inter,sans-serif;cursor:pointer;transition:all .2s}
-.tabs button.on{background:var(--grad);color:#09090d;border-color:transparent}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.tk{padding:18px;display:flex;flex-direction:column;gap:10px;transition:transform .3s,opacity .3s}
-.tk.off{display:none}
-.tk:hover{transform:translateY(-4px)}
-.tk i{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font:700 14px Sora,sans-serif;font-style:normal;color:#09090d;background:var(--grad)}
-.tk b{font-weight:600}
-.tk span{font-size:13px;color:var(--mute)}
+.stk{padding:clamp(8px,2vw,14px) clamp(18px,3vw,32px)}
+.row{display:grid;grid-template-columns:180px minmax(0,1fr);gap:16px 28px;align-items:center;padding:22px 0;border-bottom:1px solid var(--edge)}
+.row:last-child{border-bottom:0}
+.row h3{font-size:16px;font-weight:600;color:var(--mute);display:flex;align-items:center;gap:10px}
+.row h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--grad)}
+.tchips{display:flex;flex-wrap:wrap;gap:10px}
+.tchip{display:inline-flex;align-items:center;gap:10px;padding:9px 16px 9px 12px;border-radius:12px;border:1px solid var(--edge);background:color-mix(in srgb,var(--bg) 45%,transparent);font-weight:600;font-size:15px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.tchip:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c1) 55%,transparent);box-shadow:0 12px 28px -16px var(--c1)}
+.tchip i{font-size:22px;line-height:1}
+.tchip .dot{width:22px;height:22px;border-radius:6px;background:var(--grad);display:grid;place-items:center;font:800 10px Sora,sans-serif;color:#09090d;font-style:normal}
+@media(max-width:640px){.row{grid-template-columns:minmax(0,1fr);gap:12px}}
 </style>
 <section id="stack"><div class="wrap">
-<div class="head rv"><div><span class="kick">Tech stack</span><h2>Tools I <span class="gt">work with</span></h2></div>
-<div class="tabs" id="tabs" style="margin:0"></div></div>
-<div class="grid" id="grid"></div>
-<p class="note">Remove anything you haven't used yet and add the rest of your stack.</p>
+<div class="head rv"><div><span class="kick">Tech stack</span><h2>Tools I <span class="gt">work with</span></h2></div><p class="sub" style="margin:0">The languages, platforms and tools I use in school and personal work.</p></div>
+<div class="stk glass rv" id="stk"></div>
 </div></section>
 
 <style>
@@ -247,7 +246,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 <p id="sent" aria-live="polite"></p>
 </form>
 </div></section>
-<footer><div class="wrap"><span>© 2026 Nielsen Guillo · BSIT 4-3, University of Batangas</span><span><a href="#">GitHub</a> · <a href="#">LinkedIn</a> · <a href="#">Facebook</a></span></div></footer>
+<footer><div class="wrap"><span>© 2026 Nielsen Guillo · BSIT, University of Batangas</span><span><a href="#">GitHub</a> · <a href="#">LinkedIn</a> · <a href="#">Facebook</a></span></div></footer>
 
 <script>
 {
@@ -271,15 +270,13 @@ $('badges').innerHTML=badges.map(([t,o,d,id,img,ini])=>`<a class="bd glass rv" h
 
 // stack
 const stack=[
- ['C#','C#','Languages','Object-oriented programming'],['JS','JavaScript','Languages','Web interactivity'],['HT','HTML5','Web','Page structure'],['CS','CSS3','Web','Layout & animation'],['PY','Python','Languages','Scripting'],['SQL','MySQL','Data','Databases'],
- ['AWS','AWS','Cloud','Cloud services'],['V','Vercel','Cloud','Hosting'],['G','Git','Tools','Version control'],['GH','GitHub','Tools','Code hosting'],['VS','VS Code','Tools','Editor'],['DFD','Systems analysis','Data','DFDs & modeling']
+ ['Languages',[['C#','devicon-csharp-plain colored'],['JavaScript','devicon-javascript-plain colored'],['Python','devicon-python-plain colored']]],
+ ['Web',[['HTML5','devicon-html5-plain colored'],['CSS3','devicon-css3-plain colored']]],
+ ['Database',[['MySQL','devicon-mysql-plain colored']]],
+ ['Cloud & DevOps',[['AWS','devicon-amazonwebservices-plain-wordmark colored'],['Vercel','devicon-vercel-original'],['Git','devicon-git-plain colored'],['GitHub','devicon-github-original']]],
+ ['Tools & Systems',[['VS Code','devicon-vscode-plain colored'],['Linux','devicon-linux-plain'],['Systems analysis','']]]
 ];
-const cats=['All',...new Set(stack.map(s=>s[2]))];
-$('tabs').innerHTML=cats.map((c,i)=>`<button type="button" class="${i?'':'on'}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
-$('grid').innerHTML=stack.map(s=>`<div class="tk glass" data-c="${esc(s[2])}"><i>${esc(s[0])}</i><b>${esc(s[1])}</b><span>${esc(s[3])}</span></div>`).join('');
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- for(const x of $('tabs').children)x.classList.toggle('on',x===b);
- for(const t of $('grid').children)t.classList.toggle('off',b.dataset.c!=='All'&&t.dataset.c!==b.dataset.c)});
+$('stk').innerHTML=stack.map(([c,items])=>`<div class="row"><h3>${esc(c)}</h3><div class="tchips">${items.map(([n,ic])=>`<span class="tchip">${ic?`<i class="${esc(ic)}"></i>`:`<span class="dot">${esc(n[0])}</span>`}${esc(n)}</span>`).join('')}</div></div>`).join('');
 
 // constellation
 {
@@ -296,7 +293,6 @@ const skills=[
  ['Git','Version control for every project'],
  ['GitHub','Hosting and sharing code'],
  ['Vercel','Deploying sites with continuous delivery'],
- ['DFD','Context diagrams and data flow modeling'],
  ['Systems','Analysis and design of information systems']
 ];
 let W=0,H=0,dpr=1,nodes=[],mouse={x:-999,y:-999,in:false},drag=null,hover=null,pick=null;
