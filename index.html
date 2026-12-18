@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nielsen Guillo e-portfolio</title>
-<meta name="claude:search" content="A modern animated e-portfolio website for a BSIT student and aspiring developer. Dark theme with glowing gradient blobs, glass cards, an interactive command-line terminal, typing headline, scroll animations, project cards with status tags, filterable tech stack, certificates and a contact form. Also called a developer portfolio or personal website.">
+<meta name="claude:search" content="A modern animated e-portfolio website for a BSIT student and aspiring developer. Dark theme with glowing gradient blobs, glass cards, an interactive constellation of skill stars that follow the mouse, typing headline, scroll animations, verified Credly badge cards, filterable tech stack, certificates and a contact form. Also called a developer portfolio or personal website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
@@ -59,7 +59,7 @@ nav .btn{min-height:42px;padding:0 18px}
 <div id="bar"></div>
 <nav id="nav"><div class="wrap">
 <a class="logo" href="#home">NG<span class="gt">.</span></a>
-<div class="links" id="links"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#stack">Tech Stack</a><a href="#certs">Certificates</a><a href="#contact">Contact</a></div>
+<div class="links" id="links"><a href="#home">Home</a><a href="#about">About</a><a href="#stack">Tech Stack</a><a href="#certs">Badges</a><a href="#contact">Contact</a></div>
 <a class="btn p" href="#contact">Let's Talk</a>
 </div></nav>
 
@@ -74,22 +74,19 @@ nav .btn{min-height:42px;padding:0 18px}
 @keyframes caret{50%{border-color:transparent}}
 .hero .sub{font-size:17px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.term{border-radius:18px;overflow:hidden;background:color-mix(in srgb,#0b0b12 88%,transparent);border:1px solid var(--edge);box-shadow:0 40px 80px -40px color-mix(in srgb,var(--c2) 70%,transparent),0 0 0 1px color-mix(in srgb,var(--c1) 25%,transparent);color:#e6e6ee;font:14.5px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
-.tbar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03)}
-.tbar i{width:11px;height:11px;border-radius:50%}
-.tbar span{margin-left:10px;color:#8b8b9a;font-size:13px}
-.av{margin-left:auto;width:30px;height:30px;border-radius:50%;overflow:hidden;background:var(--grad);display:grid;place-items:center;font:800 11px Sora,sans-serif;color:#09090d}
-.av img{width:100%;height:100%;object-fit:cover}
-#tout{height:330px;overflow-y:auto;padding:16px 18px 4px;scrollbar-width:thin}
-#tout p{margin:0 0 2px;white-space:pre-wrap;overflow-wrap:anywhere}
-.pr{color:#22d3ee}.pr b{color:#f472b6;font-weight:400}
-.ok{color:#34d399}.dim{color:#8b8b9a}.hl{color:#fbbf24}
-.tin{display:flex;align-items:center;gap:8px;padding:6px 18px 16px}
-.tin input{flex:1;background:transparent;border:0;color:#fff;font:16px ui-monospace,Menlo,Consolas,monospace;padding:8px 0;outline:none;caret-color:#f472b6}
-.chips2{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 16px}
-.chips2 button{min-height:34px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#cfcfda;font:13px ui-monospace,Menlo,monospace;cursor:pointer}
-.chips2 button:hover{border-color:#22d3ee;color:#fff}
-@media(max-width:880px){.hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0}#tout{height:280px}}
+.cons{position:relative;aspect-ratio:1/1;max-height:600px;width:100%;touch-action:none;user-select:none;cursor:crosshair}
+.cons canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.core{position:absolute;left:50%;top:50%;width:26%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;padding:3px;background:var(--grad);box-shadow:0 0 60px -6px var(--c2),0 0 120px -20px var(--c1);pointer-events:none;animation:breathe 5s ease-in-out infinite}
+.core div{width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--bg2);display:grid;place-items:center}
+.core img{width:100%;height:100%;object-fit:cover}
+.core span{font:800 clamp(26px,4vw,40px) Sora,sans-serif}
+@keyframes breathe{50%{box-shadow:0 0 90px -4px var(--c2),0 0 160px -10px var(--c1)}}
+.tip{position:absolute;pointer-events:none;min-width:180px;max-width:240px;padding:12px 14px;border-radius:14px;font-size:13.5px;line-height:1.45;opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s;z-index:2}
+.tip.on{opacity:1;transform:none}
+.tip b{display:block;font:700 15px Sora,sans-serif;margin-bottom:2px}
+.tip span{color:var(--mute)}
+.chint{position:absolute;left:0;right:0;bottom:-30px;text-align:center;font-size:13px;color:var(--mute);pointer-events:none}
+@media(max-width:880px){.hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0}.cons{max-width:460px;justify-self:center}}
 </style>
 <header class="hero" id="home"><div class="wrap">
 <div>
@@ -97,13 +94,14 @@ nav .btn{min-height:42px;padding:0 18px}
 <h1>Hi, I'm <span class="gt">Nielsen.</span></h1>
 <p class="type">Aspiring <b id="type">Software Developer</b></p>
 <p class="sub">Fourth-year BS Information Technology student at the University of Batangas. I design and document systems, build for the web and I'm learning to architect solutions on AWS.</p>
-<div class="cta"><a class="btn p" href="#projects">View Projects</a><a class="btn" href="#resume">Download Resume</a><a class="btn" href="#contact">Let's Talk</a></div>
+<div class="cta"><a class="btn p" href="#certs">View My Badges</a><a class="btn" href="#resume">Download Resume</a><a class="btn" href="#contact">Let's Talk</a></div>
 </div>
-<div class="term rv" aria-label="Interactive terminal: type commands to explore my portfolio">
-<div class="tbar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>nielsen@ub: ~/portfolio</span><div class="av"><img src="profile.jpg" alt="" onerror="this.replaceWith('NG')"></div></div>
-<div id="tout" aria-live="polite"></div>
-<form class="tin" id="tform"><span class="pr">❯</span><input id="tin" autocomplete="off" spellcheck="false" aria-label="Type a command" placeholder="type a command…"></form>
-<div class="chips2" id="chips2"></div>
+<div class="cons rv" id="cons" aria-label="Interactive constellation of my skills. Hover or tap a star to learn more, drag stars to move them.">
+<canvas id="sky"></canvas>
+<div class="core"><div><img src="profile.jpg" alt="Nielsen Guillo" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'gt',textContent:'NG'}))"></div></div>
+<div class="tip glass" id="tip"></div>
+<p class="chint">Hover or tap a star · drag it around</p>
+</div>
 </div>
 </div></header>
 
@@ -115,7 +113,7 @@ nav .btn{min-height:42px;padding:0 18px}
 @media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section style="padding-top:0"><div class="wrap stats">
-<div class="st glass rv"><b class="gt"><span data-n="2">0</span></b><span>Featured projects</span></div>
+<div class="st glass rv"><b class="gt"><span data-n="7">0</span></b><span>Credly badges</span></div>
 <div class="st glass rv"><b class="gt"><span data-n="4">0</span>th</b><span>Year in BSIT</span></div>
 <div class="st glass rv"><b class="gt"><span data-n="12">0</span>+</b><span>Technologies</span></div>
 <div class="st glass rv"><b class="gt"><span data-n="1">0</span></b><span>AWS cert in progress</span></div>
@@ -139,11 +137,6 @@ nav .btn{min-height:42px;padding:0 18px}
 @media(max-width:980px){.proj{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.proj{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="projects"><div class="wrap">
-<div class="head rv"><div><span class="kick">Selected work</span><h2>Things I've <span class="gt">built</span></h2></div><p class="sub" style="margin:0">Academic and personal projects, from system design to web development.</p></div>
-<div class="proj" id="proj"></div>
-<p class="note">Check each project's details and add screenshots by replacing the artwork with your own images.</p>
-</div></section>
 
 <style>
 .about{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px);align-items:center}
@@ -168,7 +161,7 @@ nav .btn{min-height:42px;padding:0 18px}
 <p>Right now I'm documenting a smart-pass system for my thesis and preparing for the AWS Solutions Architect – Associate exam. I'm looking for an OJT where I can learn from a real team and ship real work.</p>
 <div class="tl">
 <div class="ed glass"><b>BS Information Technology</b><time>Present</time><span>University of Batangas · 4th year, section 4-3</span></div>
-<div class="ed glass"><b>Senior High School</b><time>Year – Year</time><span>Add your school and strand</span></div>
+<div class="ed glass"><b>Senior High School</b><time>ICT Strand</time><span>Asian Institute of Computer Studies · Information and Communications Technology (ICT)</span></div>
 </div>
 </div>
 </div></section>
@@ -193,7 +186,15 @@ nav .btn{min-height:42px;padding:0 18px}
 </div></section>
 
 <style>
-.certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.bd{padding:24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;text-decoration:none;transition:transform .3s,border-color .3s,box-shadow .3s}
+.bd:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--c1) 50%,transparent);box-shadow:0 24px 50px -28px var(--c2)}
+.bd img,.bd .badge{width:110px;height:110px;object-fit:contain;filter:drop-shadow(0 10px 20px rgba(0,0,0,.35));transition:transform .4s}
+.bd:hover img{transform:scale(1.06) rotate(-3deg)}
+.bd .badge{border-radius:50%;font-size:20px}
+.bd h3{font-size:16.5px;line-height:1.3;margin-top:6px}
+.bd p{margin:0;color:var(--mute);font-size:14px}
+.bd em{font-style:normal;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--edge);margin-top:auto}
 .cc{padding:24px;display:flex;flex-direction:column;gap:12px}
 .badge{width:64px;height:64px;border-radius:16px;background:var(--grad);display:grid;place-items:center;color:#09090d;font:800 15px Sora,sans-serif}
 .cc h3{font-size:18px}
@@ -202,15 +203,12 @@ nav .btn{min-height:42px;padding:0 18px}
 #resume{padding:28px clamp(24px,4vw,48px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;margin-top:40px;background:linear-gradient(110deg,color-mix(in srgb,var(--c1) 18%,transparent),color-mix(in srgb,var(--c2) 18%,transparent))}
 #resume h3{font-size:24px}
 #resume p{margin:6px 0 0;color:var(--mute)}
-@media(max-width:900px){.certs{grid-template-columns:minmax(0,1fr)}}
+
 </style>
 <section id="certs"><div class="wrap">
-<div class="head rv"><div><span class="kick">Certificates & badges</span><h2>Always <span class="gt">learning</span></h2></div></div>
-<div class="certs">
-<div class="cc glass rv"><div class="badge">AWS</div><h3>AWS Certified Solutions Architect – Associate</h3><p>Amazon Web Services · SAA-C03</p><em style="color:#fbbf24">In preparation</em></div>
-<div class="cc glass rv"><div class="badge">+</div><h3>Add a certificate</h3><p>Issuer · Year</p><em>Completed</em></div>
-<div class="cc glass rv"><div class="badge">+</div><h3>Add a seminar or training</h3><p>Organizer · Date</p><em>Attended</em></div>
-</div>
+<div class="head rv"><div><span class="kick">Credly badges</span><h2>Verified <span class="gt">credentials</span></h2></div><p class="sub" style="margin:0">Badges earned from AWS and Cisco, each verifiable on Credly.</p></div>
+<div class="certs" id="badges"></div>
+<div style="display:flex;justify-content:center;margin-top:28px" class="rv"><a class="btn" href="https://www.credly.com/users/nielsen-guillo" target="_blank" rel="noopener">View all on Credly ↗</a></div>
 <div class="glass rv" id="resume"><div><h3>Want the full picture?</h3><p>Download my resume for my complete education, skills and projects.</p></div><a class="btn p" href="resume.pdf">Download Resume</a></div>
 </div></section>
 
@@ -257,17 +255,19 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 
-// projects
-const art={
- game:'<svg viewBox="0 0 320 200"><defs><linearGradient id="a1" x1="0" x2="1"><stop stop-color="#0e7490"/><stop offset="1" stop-color="#9d174d"/></linearGradient></defs><rect width="320" height="200" fill="url(#a1)"/><path d="M0 150 L60 110 L110 140 L170 90 L240 130 L320 100 V200 H0Z" fill="#09090d" opacity=".55"/><rect x="128" y="70" width="64" height="48" fill="#f2f2f5"/><path d="M120 72 L160 44 L200 72Z" fill="#f472b6"/><rect x="152" y="96" width="16" height="22" fill="#0e7490"/><circle cx="262" cy="42" r="14" fill="#fde68a"/><g fill="#f2f2f5" opacity=".9"><rect x="40" y="160" width="14" height="14" rx="2"/><rect x="60" y="160" width="14" height="14" rx="2"/><rect x="80" y="160" width="14" height="14" rx="2"/></g></svg>',
- sys:'<svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#0f172a"/><g fill="none" stroke="#22d3ee" stroke-width="2" stroke-dasharray="5 4"><path d="M90 100H140M180 100H230M160 80V45M160 120V155"/></g><g font-family="Sora" font-size="11" font-weight="700" text-anchor="middle"><rect x="120" y="78" width="80" height="44" rx="22" fill="#f472b6"/><text x="160" y="104" fill="#09090d">Smart-Pass</text><rect x="20" y="82" width="70" height="36" rx="6" fill="#f2f2f5"/><text x="55" y="104" fill="#09090d">Tourist</text><rect x="230" y="82" width="70" height="36" rx="6" fill="#f2f2f5"/><text x="265" y="104" fill="#09090d">Admin</text><rect x="125" y="14" width="70" height="30" rx="6" fill="#22d3ee"/><text x="160" y="33" fill="#09090d">Payment</text><rect x="125" y="156" width="70" height="30" rx="6" fill="#22d3ee"/><text x="160" y="175" fill="#09090d">Database</text></g></svg>',
- web:'<svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#111118"/><circle cx="70" cy="40" r="90" fill="#22d3ee" opacity=".25"/><circle cx="270" cy="170" r="90" fill="#f472b6" opacity=".25"/><rect x="50" y="30" width="220" height="140" rx="10" fill="#1b1b24" stroke="#ffffff22"/><circle cx="66" cy="44" r="4" fill="#f472b6"/><circle cx="80" cy="44" r="4" fill="#fbbf24"/><circle cx="94" cy="44" r="4" fill="#34d399"/><rect x="70" y="70" width="110" height="14" rx="4" fill="#f2f2f5"/><rect x="70" y="92" width="80" height="8" rx="4" fill="#a1a1b0"/><rect x="70" y="118" width="54" height="20" rx="10" fill="#22d3ee"/><circle cx="220" cy="105" r="30" fill="none" stroke="#f472b6" stroke-width="3" stroke-dasharray="8 6"/></svg>'
-};
-const projects=[
- {s:'Thesis',d:'#22d3ee',a:'sys',t:'Anilao Smart-Pass System',p:'A smart-pass system for Anilao, documented through system analysis and data flow modeling for my thesis.',f:['Level 0 context diagram','Level 1 data flow diagram','Thesis documentation and presentation'],k:['Systems analysis','DFD','Documentation']},
- {s:'Completed',d:'#34d399',a:'web',t:'Personal Portfolio',p:'This website: an animated, responsive portfolio coded by hand and deployed with continuous delivery.',f:['Interactive terminal and scroll animations','Responsive on phones and desktops','Versioned on GitHub, hosted on Vercel'],k:['HTML','CSS','JavaScript','Vercel']}
+// credly badges
+const badges=[
+ ['AWS Cloud Quest: Solutions Architect','AWS Training & Certification','2026-09-18','fff507fa-211d-42df-9fee-2b35a693e841','https://images.credly.com/images/320bfb8f-e722-41b9-a70a-c3fb07402981/blob','AWS'],
+ ['AWS Academy Graduate – Cloud Architecting','AWS Training & Certification','2026-09-03','b2c83da8-0836-4b61-9ece-74b712aa30dd','https://images.credly.com/images/fcafd0c9-42da-4703-a191-0c397203dc1b/blob','AWS'],
+ ['Linux Essentials','Cisco','2026-07-06','56c89a27-936e-46a9-9823-8a90d9381f0d','https://images.credly.com/images/e8fe3d67-2967-43d0-bc4a-7a268a37f47b/image.png','LX'],
+ ['Introduction to Cybersecurity','Cisco','2026-07-05','c39bb22d-6699-4daf-85cb-86a439890be9','https://images.credly.com/images/af8c6b4e-fc31-47c4-8dcb-eb7a2065dc5b/I2CS__1_.png','SEC'],
+ ['AWS Cloud Quest: Cloud Practitioner','AWS Training & Certification','2026-03-31','b1881a72-280b-4577-bbf8-9f8e8423deb5','https://images.credly.com/images/30816e43-2550-4e1c-be22-3f03c5573bb9/blob','AWS'],
+ ['AWS Academy Graduate – Cloud Foundations','AWS Training & Certification','2026-03-08','2392e21a-fe60-4cb3-8186-8533ba927129','https://images.credly.com/images/e3541a0c-dd4a-4820-8052-5001006efc85/blob','AWS'],
+ ['Linux Unhatched','Cisco','2024-11-22','47bf17e0-435f-4c69-b7ab-f580d11cff1a','https://images.credly.com/images/f25ec9d4-c59d-49b9-944a-f160012e81cd/image.png','LX']
 ];
-$('proj').innerHTML=projects.map(x=>`<article class="pc glass rv"><div class="shot">${art[x.a]}<span class="status" style="--d:${x.d}">${esc(x.s)}</span></div><div class="pb"><h3>${esc(x.t)}</h3><p>${esc(x.p)}</p><ul>${x.f.map(f=>`<li>${esc(f)}</li>`).join('')}</ul><div class="tags">${x.k.map(k=>`<span>${esc(k)}</span>`).join('')}</div></div></article>`).join('');
+const fmt=d=>{const[y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString('en-US',{month:'short',year:'numeric'})};
+$('badges').innerHTML=badges.map(([t,o,d,id,img,ini])=>`<a class="bd glass rv" href="https://www.credly.com/badges/${esc(id)}" target="_blank" rel="noopener"><img src="${esc(img)}" alt="${esc(t)} badge" loading="lazy" onerror="this.outerHTML='<div class=&quot;badge&quot;>${esc(ini)}</div>'"><h3>${esc(t)}</h3><p>${esc(o)} · ${esc(fmt(d))}</p><em>Verify on Credly ↗</em></a>`).join('')
+ +`<div class="bd glass rv"><div class="badge">AWS</div><h3>AWS Certified Solutions Architect – Associate</h3><p>Amazon Web Services · SAA-C03</p><em style="color:#fbbf24">In preparation</em></div>`;
 
 // stack
 const stack=[
@@ -281,33 +281,65 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
  for(const x of $('tabs').children)x.classList.toggle('on',x===b);
  for(const t of $('grid').children)t.classList.toggle('off',b.dataset.c!=='All'&&t.dataset.c!==b.dataset.c)});
 
-// interactive terminal
-const out=$('tout'),tin=$('tin');
-const line=(h,c='')=>{const p=document.createElement('p');if(c)p.className=c;p.innerHTML=h;out.appendChild(p);out.scrollTop=out.scrollHeight};
-const go=id=>document.getElementById(id)?.scrollIntoView({behavior:still?'auto':'smooth'});
-const cmds={
- help:()=>['Available commands:',...Object.keys(cmds).map(k=>`  <span class="hl">${k.padEnd(9)}</span><span class="dim">${desc[k]}</span>`)],
- whoami:()=>['<span class="ok">Nielsen Guillo</span>','BS Information Technology · 4th year, section 4-3','University of Batangas · Batangas, Philippines'],
- skills:()=>['<span class="hl">languages</span>  C#, JavaScript, HTML, CSS, Python','<span class="hl">cloud</span>      AWS, Vercel','<span class="hl">tools</span>      Git, GitHub, VS Code','<span class="hl">analysis</span>   Data flow diagrams, system design'],
- projects:()=>{setTimeout(()=>go('projects'),700);return projects.map(p=>`<span class="ok">●</span> ${esc(p.t)} <span class="dim">[${esc(p.s)}]</span>`).concat(['<span class="dim">→ scrolling to projects…</span>'])},
- certs:()=>['<span class="hl">◐</span> AWS Certified Solutions Architect – Associate <span class="dim">[in preparation]</span>'],
- ojt:()=>['<span class="ok">status: OPEN</span>','Looking for an OJT in software dev, systems analysis or cloud.','Run <span class="hl">contact</span> to reach me.'],
- contact:()=>{setTimeout(()=>go('contact'),700);return['email   '+esc($('mail').textContent),'<span class="dim">→ opening contact section…</span>']},
- coffee:()=>['☕ brewing… done. Fuel level: 100%. Ready to code.'],
- clear:()=>{out.innerHTML='';return[]}
-};
-const desc={help:'list commands',whoami:'who I am',skills:'my tech stack',projects:'what I have built',certs:'certifications',ojt:'internship status',contact:'get in touch',coffee:'try it',clear:'clear the screen'};
-const run=raw=>{const c=raw.trim().toLowerCase();line(`<span class="pr">❯</span> ${esc(raw)}`);if(!c)return;
- const f=cmds[c];(f?f():[`command not found: ${esc(c)}. Try <span class="hl">help</span>`]).forEach(l=>line(l))};
-$('chips2').innerHTML=['whoami','skills','projects','ojt','contact'].map(c=>`<button type="button">${c}</button>`).join('');
-$('chips2').addEventListener('click',e=>{const b=e.target.closest('button');if(b)run(b.textContent)});
-$('tform').addEventListener('submit',e=>{e.preventDefault();run(tin.value);tin.value=''});
-const boot=async()=>{const wait=ms=>new Promise(r=>setTimeout(r,still?0:ms));
- line('<span class="dim">Last login: '+new Date().toDateString()+' on ttys001</span>');await wait(500);
- for(const cmd of['whoami','skills']){const p=document.createElement('p');p.innerHTML='<span class="pr">❯</span> ';out.appendChild(p);
-  for(const ch of cmd){p.innerHTML+=ch;await wait(70)}await wait(250);cmds[cmd]().forEach(l=>line(l));await wait(600)}
- line('<span class="dim">Type</span> <span class="hl">help</span> <span class="dim">or tap a command below.</span>')};
-boot();
+// constellation
+{
+const box=$('cons'),cv=$('sky'),cx=cv.getContext('2d'),tip=$('tip');
+const skills=[
+ ['AWS','Cloud architecting & Cloud Practitioner training, preparing for SAA-C03'],
+ ['Linux','Cisco Linux Essentials & Linux Unhatched'],
+ ['Cybersecurity','Cisco Introduction to Cybersecurity'],
+ ['JavaScript','Interactive web pages like this one'],
+ ['HTML','Semantic, responsive page structure'],
+ ['CSS','Layouts, gradients and animation'],
+ ['Python','Scripting and problem solving'],
+ ['C#','Object-oriented programming'],
+ ['Git','Version control for every project'],
+ ['GitHub','Hosting and sharing code'],
+ ['Vercel','Deploying sites with continuous delivery'],
+ ['DFD','Context diagrams and data flow modeling'],
+ ['Systems','Analysis and design of information systems']
+];
+let W=0,H=0,dpr=1,nodes=[],mouse={x:-999,y:-999,in:false},drag=null,hover=null,pick=null;
+const col=()=>{const c=getComputedStyle(document.documentElement);return[c.getPropertyValue('--c1').trim()||'#22d3ee',c.getPropertyValue('--c2').trim()||'#f472b6',c.getPropertyValue('--ink').trim()||'#fff']};
+let [C1,C2,INK]=col();
+const size=()=>{const r=box.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(devicePixelRatio||1,2);cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+ if(!nodes.length)build();else nodes.forEach(n=>{n.x=Math.min(Math.max(n.x,10),W-10);n.y=Math.min(Math.max(n.y,10),H-10)})};
+const build=()=>{const R=Math.min(W,H);nodes=skills.map(([t,d],i)=>{const a=i/skills.length*Math.PI*2+.3,r=R*(.26+(i%3)*.05);
+  return{x:W/2+Math.cos(a)*r,y:H/2+Math.sin(a)*r,hx:W/2+Math.cos(a)*r,hy:H/2+Math.sin(a)*r,vx:0,vy:0,t:t,d:d,s:true,ph:Math.random()*6}});
+ for(let i=0;i<46;i++)nodes.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,s:false,ph:Math.random()*6})};
+const at=(x,y)=>nodes.find(n=>n.s&&Math.hypot(n.x-x,n.y-y)<22);
+const pos=e=>{const r=box.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+const show=(n)=>{if(!n){tip.classList.remove('on');return}tip.innerHTML=`<b class="gt">${esc(n.t)}</b><span>${esc(n.d)}</span>`;
+ const tw=tip.offsetWidth,th=tip.offsetHeight;let x=n.x+18,y=n.y-th/2;if(x+tw>W)x=n.x-tw-18;y=Math.max(0,Math.min(y,H-th));tip.style.left=x+'px';tip.style.top=y+'px';tip.classList.add('on')};
+box.addEventListener('pointermove',e=>{const p=pos(e);mouse={...p,in:true};
+ if(drag){drag.n.vx=(p.x-drag.n.x)*.4;drag.n.vy=(p.y-drag.n.y)*.4;drag.n.x=p.x;drag.n.y=p.y;drag.moved=true;show(drag.n);return}
+ const h=at(p.x,p.y);if(h!==hover){hover=h;if(!pick)show(h)}box.style.cursor=h?'grab':'crosshair'});
+box.addEventListener('pointerleave',()=>{mouse.in=false;hover=null;if(!pick)show(null)});
+box.addEventListener('pointerdown',e=>{const p=pos(e),n=at(p.x,p.y);if(n){drag={n,moved:false};box.setPointerCapture(e.pointerId);box.style.cursor='grabbing'}else{pick=null;show(null)}});
+box.addEventListener('pointerup',()=>{if(!drag)return;if(!drag.moved){pick=pick===drag.n?null:drag.n;show(pick)}drag.n.hx=drag.n.x;drag.n.hy=drag.n.y;drag=null;box.style.cursor='grab'});
+let t=0;
+const frame=()=>{t+=.016;cx.clearRect(0,0,W,H);
+ for(const n of nodes){if(drag&&drag.n===n)continue;
+  if(n.s){if(!still){n.vx+=(n.hx+Math.sin(t+n.ph)*8-n.x)*.004;n.vy+=(n.hy+Math.cos(t*.8+n.ph)*8-n.y)*.004}}
+  else{if(n.x<0||n.x>W)n.vx*=-1;if(n.y<0||n.y>H)n.vy*=-1}
+  if(mouse.in&&!still){const dx=mouse.x-n.x,dy=mouse.y-n.y,d=Math.hypot(dx,dy);if(d<150&&d>1){const f=(n.s?.012:.02)*(1-d/150);n.vx+=dx/d*f*3;n.vy+=dy/d*f*3}}
+  if(!still){n.x+=n.vx;n.y+=n.vy}n.vx*=n.s?.9:.99;n.vy*=n.s?.9:.99;
+  if(!n.s){const sp=Math.hypot(n.vx,n.vy);if(sp<.15){n.vx+=(Math.random()-.5)*.05;n.vy+=(Math.random()-.5)*.05}}}
+ const lit=pick||hover||(drag&&drag.n);
+ for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const a=nodes[i],b=nodes[j],d=Math.hypot(a.x-b.x,a.y-b.y),lim=a.s&&b.s?Math.min(W,H)*.42:110;
+  if(d<lim){const hl=lit&&(a===lit||b===lit);cx.strokeStyle=hl?C2:(a.s&&b.s?C1:INK);cx.globalAlpha=(hl?.85:(a.s&&b.s?.28:.12))*(1-d/lim);cx.lineWidth=hl?1.6:1;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+ if(mouse.in)for(const n of nodes){const d=Math.hypot(n.x-mouse.x,n.y-mouse.y);if(d<150){cx.strokeStyle=C1;cx.globalAlpha=.5*(1-d/150);cx.beginPath();cx.moveTo(n.x,n.y);cx.lineTo(mouse.x,mouse.y);cx.stroke()}}
+ cx.globalAlpha=1;
+ for(const n of nodes){if(!n.s){cx.fillStyle=INK;cx.globalAlpha=.35+.25*Math.sin(t*2+n.ph);cx.beginPath();cx.arc(n.x,n.y,1.4,0,7);cx.fill();continue}
+  const on=n===lit,r=on?8:5+Math.sin(t*2+n.ph)*.8;
+  const g=cx.createRadialGradient(n.x,n.y,0,n.x,n.y,r*4.5);g.addColorStop(0,on?C2:C1);g.addColorStop(1,'transparent');cx.globalAlpha=on?.7:.4;cx.fillStyle=g;cx.beginPath();cx.arc(n.x,n.y,r*4.5,0,7);cx.fill();
+  cx.globalAlpha=1;cx.fillStyle='#fff';cx.beginPath();cx.arc(n.x,n.y,r*.6,0,7);cx.fill();
+  cx.font=`600 ${on?14:12.5}px Inter,sans-serif`;cx.fillStyle=INK;cx.globalAlpha=on?1:.85;cx.textAlign='center';cx.fillText(n.t,n.x,n.y+r+16)}
+ cx.globalAlpha=1;requestAnimationFrame(frame)};
+const ro2=new ResizeObserver(size);ro2.observe(box);size();
+new MutationObserver(()=>{[C1,C2,INK]=col()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+requestAnimationFrame(frame);
+}
 
 // typing
 const roles=['Software Developer','Web Developer','Cloud Enthusiast','Systems Analyst'];
