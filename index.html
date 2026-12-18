@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nielsen Guillo e-portfolio</title>
+<title>Nielsen C. Guillo e-portfolio</title>
 <meta name="claude:search" content="A modern animated e-portfolio website for a BSIT student and aspiring developer. Dark theme with glowing gradient blobs, glass cards, an interactive constellation of skill stars that follow the mouse, typing headline, scroll animations, verified Credly badge cards, filterable tech stack, certificates and a contact form. Also called a developer portfolio or personal website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -68,10 +68,14 @@ nav .btn{min-height:42px;padding:0 18px}
 .pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;font-size:14px;color:var(--mute)}
 .pill i{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 #34d399;animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 10px transparent}}
-.hero h1{font-size:clamp(44px,7vw,82px);font-weight:800;margin-top:22px}
+.hero h1{font-size:clamp(38px,5.4vw,66px);font-weight:800;margin-top:22px}
 .type{font-family:Sora;font-size:clamp(20px,2.6vw,28px);font-weight:600;margin:14px 0 0;min-height:1.4em}
-.type b{border-right:2px solid var(--c2);padding-right:4px;animation:caret 1s steps(1) infinite}
-@keyframes caret{50%{border-color:transparent}}
+.type b{display:inline-block;position:relative;font-weight:700;color:var(--ink);perspective:400px}
+.type b i{display:inline-block;font-style:normal;animation:in .6s cubic-bezier(.2,.8,.2,1) both}
+.type b.out i{animation:out .4s ease-in both}
+@keyframes in{from{opacity:0;transform:translateY(.6em) rotateX(-80deg);filter:blur(6px)}}
+@keyframes out{to{opacity:0;transform:translateY(-.6em) rotateX(80deg);filter:blur(6px)}}
+
 .hero .sub{font-size:17px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .cons{position:relative;aspect-ratio:1/1;max-height:600px;width:100%;touch-action:none;user-select:none;cursor:crosshair}
@@ -91,14 +95,14 @@ nav .btn{min-height:42px;padding:0 18px}
 <header class="hero" id="home"><div class="wrap">
 <div>
 <span class="pill glass"><i></i>Batangas, Philippines · Open for OJT</span>
-<h1>Hi, I'm <span class="gt">Nielsen.</span></h1>
+<h1>Hi, I'm<br><span class="gt">Nielsen C. Guillo.</span></h1>
 <p class="type">Aspiring <b id="type">Software Developer</b></p>
 <p class="sub">Fourth-year BS Information Technology student at the University of Batangas. I design and document systems, build for the web and I'm learning to architect solutions on AWS.</p>
 <div class="cta"><a class="btn p" href="#certs">View My Badges</a><a class="btn" href="#resume">Download Resume</a><a class="btn" href="#contact">Let's Talk</a></div>
 </div>
 <div class="cons rv" id="cons" aria-label="Interactive constellation of my skills. Hover or tap a star to learn more, drag stars to move them.">
 <canvas id="sky"></canvas>
-<div class="core"><div><img src="profile.jpg" alt="Nielsen Guillo" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'gt',textContent:'NG'}))"></div></div>
+<div class="core"><div><img src="profile.jpg" alt="Nielsen C. Guillo" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'gt',textContent:'NG'}))"></div></div>
 <div class="tip glass" id="tip"></div>
 <p class="chint">Hover or tap a star · drag it around</p>
 </div>
@@ -153,11 +157,11 @@ nav .btn{min-height:42px;padding:0 18px}
 @media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}.por{max-width:300px}}
 </style>
 <section id="about"><div class="wrap about">
-<div class="por rv"><div><img src="profile.jpg" alt="Portrait of Nielsen Guillo" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'gt',textContent:'NG'}))"></div></div>
+<div class="por rv"><div><img src="profile.jpg" alt="Portrait of Nielsen C. Guillo" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'gt',textContent:'NG'}))"></div></div>
 <div class="rv">
 <span class="kick">About me</span>
 <h2>Code with a <span class="gt">purpose</span></h2>
-<p>I'm Nielsen Guillo, a fourth-year BSIT student at the University of Batangas. I like understanding a problem end to end: mapping how data moves through a system, building the parts people interact with, and learning how to run it reliably in the cloud.</p>
+<p>I'm Nielsen C. Guillo, a fourth-year BSIT student at the University of Batangas. I like understanding a problem end to end: mapping how data moves through a system, building the parts people interact with, and learning how to run it reliably in the cloud.</p>
 <div class="tl">
 <div class="ed glass"><b>BS Information Technology</b><time>Present</time><span>University of Batangas · 4th year</span></div>
 <div class="ed glass"><b>Senior High School</b><time>ICT Strand</time><span>Asian Institute of Computer Studies · Information and Communications Technology (ICT)</span></div>
@@ -246,7 +250,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 <p id="sent" aria-live="polite"></p>
 </form>
 </div></section>
-<footer><div class="wrap"><span>© 2026 Nielsen Guillo · BSIT, University of Batangas</span><span><a href="#">GitHub</a> · <a href="#">LinkedIn</a> · <a href="#">Facebook</a></span></div></footer>
+<footer><div class="wrap"><span>© 2026 Nielsen C. Guillo · BSIT, University of Batangas</span><span><a href="#">GitHub</a> · <a href="#">LinkedIn</a> · <a href="#">Facebook</a></span></div></footer>
 
 <script>
 {
@@ -337,13 +341,12 @@ new MutationObserver(()=>{[C1,C2,INK]=col()}).observe(document.documentElement,{
 requestAnimationFrame(frame);
 }
 
-// typing
-const roles=['Software Developer','Web Developer','Cloud Enthusiast','Systems Analyst'];
-if(!still){let r=0,c=roles[0].length,del=true;const el=$('type');
- const step=()=>{if(del){c--;el.textContent=roles[r].slice(0,c);if(c===0){del=false;r=(r+1)%roles.length}}
- else{c++;el.textContent=roles[r].slice(0,c);if(c===roles[r].length){del=true;return setTimeout(step,1800)}}
- setTimeout(step,del?45:80)};
- setTimeout(step,2200)}
+// rotating role: letters flip in, progress bar underneath
+const roles=['Software Developer','Web Developer','Game Developer','Systems Analyst'];
+{const el=$('type');let r=0;
+ const draw=w=>{el.classList.remove('out','go');void el.offsetWidth;el.classList.add('go');el.innerHTML=[...w].map((ch,i)=>`<i style="animation-delay:${i*35}ms">${ch===' '?'&nbsp;':esc(ch)}</i>`).join('')};
+ if(!still){draw(roles[0]);
+ setInterval(()=>{el.classList.add('out');setTimeout(()=>{r=(r+1)%roles.length;draw(roles[r])},450)},3000)}}
 
 // reveal + counters
 const count=el=>{const n=+el.dataset.n;if(still){el.textContent=n;return}let i=0;const go=()=>{i++;el.textContent=Math.round(n*i/40);if(i<40)requestAnimationFrame(go)};go()};
