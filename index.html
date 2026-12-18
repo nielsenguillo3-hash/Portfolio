@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nielsen Guillo e-portfolio</title>
+<meta name="claude:search" content="A modern animated e-portfolio website for a BSIT student and aspiring developer. Dark theme with glowing gradient blobs, glass cards, an interactive command-line terminal, typing headline, scroll animations, project cards with status tags, filterable tech stack, certificates and a contact form. Also called a developer portfolio or personal website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{color-scheme:dark;--bg:#09090d;--bg2:#101017;--glass:rgba(255,255,255,.045);--edge:rgba(255,255,255,.09);--ink:#f2f2f5;--mute:#a1a1b0;--c1:#22d3ee;--c2:#f472b6;--grad:linear-gradient(100deg,var(--c1),var(--c2))}
+:root[data-theme=light]{color-scheme:light;--bg:#fafafa;--bg2:#f1f1f4;--glass:rgba(255,255,255,.7);--edge:rgba(10,10,20,.1);--ink:#111118;--mute:#5b5b6b;--c1:#0891b2;--c2:#db2777}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;margin:0;letter-spacing:-.025em}
+h2{font-size:clamp(30px,4.2vw,46px);font-weight:700}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+section{padding:clamp(70px,9vw,120px) 0;position:relative}
+.gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kick{display:inline-block;font-weight:600;font-size:14px;color:var(--c1);margin-bottom:12px}
+.sub{color:var(--mute);max-width:56ch;margin:14px 0 0}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--edge);background:var(--glass);color:var(--ink);cursor:pointer;transition:transform .2s,box-shadow .2s;font-family:inherit}
+.btn.p{background:var(--grad);border:0;color:#09090d;box-shadow:0 10px 30px -10px var(--c2)}
+.btn:hover{transform:translateY(-2px)}
+a:focus-visible,.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--c1);outline-offset:3px}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.aur{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.aur i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.28;animation:float 18s ease-in-out infinite alternate}
+.aur i:nth-child(1){width:520px;height:520px;background:var(--c1);top:-160px;left:-120px}
+.aur i:nth-child(2){width:460px;height:460px;background:var(--c2);top:30%;right:-160px;animation-delay:-6s}
+.aur i:nth-child(3){width:380px;height:380px;background:var(--c1);bottom:-140px;left:30%;opacity:.16;animation-delay:-11s}
+.aur::after{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--edge) 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(180deg,#000,transparent 70%)}
+@keyframes float{to{transform:translate(80px,60px) scale(1.15)}}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:20}
+nav{position:sticky;top:0;z-index:10;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.s{background:color-mix(in srgb,var(--bg) 75%,transparent);backdrop-filter:blur(14px);border-color:var(--edge)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:70px}
+.logo{font-family:Sora;font-weight:800;font-size:20px;text-decoration:none;white-space:nowrap}
+.links{display:flex;gap:2px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.links a{text-decoration:none;color:var(--mute);font-size:14.5px;font-weight:500;padding:10px 12px;border-radius:999px;white-space:nowrap;flex:none;transition:color .2s,background .2s}
+.links a:hover,.links a.on{color:var(--ink);background:var(--glass)}
+nav .btn{min-height:42px;padding:0 18px}
+@media(max-width:940px){nav .btn{display:none}}
+@media(max-width:620px){.logo{display:none}.links{margin-left:0}}
+</style>
+<div class="aur"><i></i><i></i><i></i></div>
+<div id="bar"></div>
+<nav id="nav"><div class="wrap">
+<a class="logo" href="#home">NG<span class="gt">.</span></a>
+<div class="links" id="links"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#stack">Tech Stack</a><a href="#certs">Certificates</a><a href="#contact">Contact</a></div>
+<a class="btn p" href="#contact">Let's Talk</a>
+</div></nav>
+
+<style>
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;min-height:calc(100svh - 70px);padding-top:30px;padding-bottom:60px}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;font-size:14px;color:var(--mute)}
+.pill i{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 #34d399;animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px transparent}}
+.hero h1{font-size:clamp(44px,7vw,82px);font-weight:800;margin-top:22px}
+.type{font-family:Sora;font-size:clamp(20px,2.6vw,28px);font-weight:600;margin:14px 0 0;min-height:1.4em}
+.type b{border-right:2px solid var(--c2);padding-right:4px;animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{border-color:transparent}}
+.hero .sub{font-size:17px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.term{border-radius:18px;overflow:hidden;background:color-mix(in srgb,#0b0b12 88%,transparent);border:1px solid var(--edge);box-shadow:0 40px 80px -40px color-mix(in srgb,var(--c2) 70%,transparent),0 0 0 1px color-mix(in srgb,var(--c1) 25%,transparent);color:#e6e6ee;font:14.5px/1.6 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+.tbar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03)}
+.tbar i{width:11px;height:11px;border-radius:50%}
+.tbar span{margin-left:10px;color:#8b8b9a;font-size:13px}
+.av{margin-left:auto;width:30px;height:30px;border-radius:50%;overflow:hidden;background:var(--grad);display:grid;place-items:center;font:800 11px Sora,sans-serif;color:#09090d}
+.av img{width:100%;height:100%;object-fit:cover}
+#tout{height:330px;overflow-y:auto;padding:16px 18px 4px;scrollbar-width:thin}
+#tout p{margin:0 0 2px;white-space:pre-wrap;overflow-wrap:anywhere}
+.pr{color:#22d3ee}.pr b{color:#f472b6;font-weight:400}
+.ok{color:#34d399}.dim{color:#8b8b9a}.hl{color:#fbbf24}
+.tin{display:flex;align-items:center;gap:8px;padding:6px 18px 16px}
+.tin input{flex:1;background:transparent;border:0;color:#fff;font:16px ui-monospace,Menlo,Consolas,monospace;padding:8px 0;outline:none;caret-color:#f472b6}
+.chips2{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 16px}
+.chips2 button{min-height:34px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#cfcfda;font:13px ui-monospace,Menlo,monospace;cursor:pointer}
+.chips2 button:hover{border-color:#22d3ee;color:#fff}
+@media(max-width:880px){.hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0}#tout{height:280px}}
+</style>
+<header class="hero" id="home"><div class="wrap">
+<div>
+<span class="pill glass"><i></i>Batangas, Philippines · Open for OJT</span>
+<h1>Hi, I'm <span class="gt">Nielsen.</span></h1>
+<p class="type">Aspiring <b id="type">Software Developer</b></p>
+<p class="sub">Fourth-year BS Information Technology student at the University of Batangas. I design and document systems, build for the web and I'm learning to architect solutions on AWS.</p>
+<div class="cta"><a class="btn p" href="#projects">View Projects</a><a class="btn" href="#resume">Download Resume</a><a class="btn" href="#contact">Let's Talk</a></div>
+</div>
+<div class="term rv" aria-label="Interactive terminal: type commands to explore my portfolio">
+<div class="tbar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>nielsen@ub: ~/portfolio</span><div class="av"><img src="profile.jpg" alt="" onerror="this.replaceWith('NG')"></div></div>
+<div id="tout" aria-live="polite"></div>
+<form class="tin" id="tform"><span class="pr">❯</span><input id="tin" autocomplete="off" spellcheck="false" aria-label="Type a command" placeholder="type a command…"></form>
+<div class="chips2" id="chips2"></div>
+</div>
+</div></header>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.st{padding:26px;text-align:center}
+.st b{display:block;font-family:Sora;font-size:clamp(32px,4vw,44px);font-weight:800}
+.st span{color:var(--mute);font-size:14.5px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section style="padding-top:0"><div class="wrap stats">
+<div class="st glass rv"><b class="gt"><span data-n="2">0</span></b><span>Featured projects</span></div>
+<div class="st glass rv"><b class="gt"><span data-n="4">0</span>th</b><span>Year in BSIT</span></div>
+<div class="st glass rv"><b class="gt"><span data-n="12">0</span>+</b><span>Technologies</span></div>
+<div class="st glass rv"><b class="gt"><span data-n="1">0</span></b><span>AWS cert in progress</span></div>
+</div></section>
+
+<style>
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:44px}
+.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pc{display:flex;flex-direction:column;overflow:hidden;transition:transform .35s,border-color .35s,box-shadow .35s;transform-style:preserve-3d}
+.pc:hover{border-color:color-mix(in srgb,var(--c1) 50%,transparent);box-shadow:0 30px 60px -30px color-mix(in srgb,var(--c2) 60%,transparent)}
+.shot{aspect-ratio:16/10;position:relative;display:grid;place-items:center;overflow:hidden;border-bottom:1px solid var(--edge)}
+.shot svg{width:100%;height:100%}
+.status{position:absolute;top:14px;left:14px;font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;background:rgba(9,9,13,.75);color:#fff;border:1px solid rgba(255,255,255,.15)}
+.status::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--d,#fbbf24);margin-right:7px}
+.pb{padding:22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.pb h3{font-size:21px}
+.pb p{margin:0;color:var(--mute);font-size:15px}
+.pb ul{margin:0;padding-left:18px;color:var(--mute);font-size:14.5px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--edge);background:var(--glass)}
+@media(max-width:980px){.proj{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.proj{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="projects"><div class="wrap">
+<div class="head rv"><div><span class="kick">Selected work</span><h2>Things I've <span class="gt">built</span></h2></div><p class="sub" style="margin:0">Academic and personal projects, from system design to web development.</p></div>
+<div class="proj" id="proj"></div>
+<p class="note">Check each project's details and add screenshots by replacing the artwork with your own images.</p>
+</div></section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px);align-items:center}
+.por{aspect-ratio:4/5;border-radius:24px;padding:3px;background:var(--grad);transform:rotate(-2deg)}
+.por div{width:100%;height:100%;border-radius:21px;background:var(--bg2);display:grid;place-items:center;overflow:hidden}
+.por img{width:100%;height:100%;object-fit:cover}
+.por span{font-family:Sora;font-size:90px;font-weight:800}
+.about p{color:var(--mute);margin:16px 0 0}
+.tl{margin-top:30px;display:grid;gap:12px}
+.ed{padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px}
+.ed b{font-family:Sora;font-weight:600}
+.ed time{font-size:13.5px;color:var(--c1);font-weight:600;white-space:nowrap}
+.ed span{grid-column:1/-1;color:var(--mute);font-size:14.5px}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}.por{max-width:300px}}
+</style>
+<section id="about"><div class="wrap about">
+<div class="por rv"><div><img src="profile.jpg" alt="Portrait of Nielsen Guillo" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'gt',textContent:'NG'}))"></div></div>
+<div class="rv">
+<span class="kick">About me</span>
+<h2>Code with a <span class="gt">purpose</span></h2>
+<p>I'm Nielsen Guillo, a fourth-year BSIT student (section 4-3) at the University of Batangas. I like understanding a problem end to end: mapping how data moves through a system, building the parts people interact with, and learning how to run it reliably in the cloud.</p>
+<p>Right now I'm documenting a smart-pass system for my thesis and preparing for the AWS Solutions Architect – Associate exam. I'm looking for an OJT where I can learn from a real team and ship real work.</p>
+<div class="tl">
+<div class="ed glass"><b>BS Information Technology</b><time>Present</time><span>University of Batangas · 4th year, section 4-3</span></div>
+<div class="ed glass"><b>Senior High School</b><time>Year – Year</time><span>Add your school and strand</span></div>
+</div>
+</div>
+</div></section>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--edge);background:var(--glass);color:var(--mute);font:600 14.5px Inter,sans-serif;cursor:pointer;transition:all .2s}
+.tabs button.on{background:var(--grad);color:#09090d;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tk{padding:18px;display:flex;flex-direction:column;gap:10px;transition:transform .3s,opacity .3s}
+.tk.off{display:none}
+.tk:hover{transform:translateY(-4px)}
+.tk i{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font:700 14px Sora,sans-serif;font-style:normal;color:#09090d;background:var(--grad)}
+.tk b{font-weight:600}
+.tk span{font-size:13px;color:var(--mute)}
+</style>
+<section id="stack"><div class="wrap">
+<div class="head rv"><div><span class="kick">Tech stack</span><h2>Tools I <span class="gt">work with</span></h2></div>
+<div class="tabs" id="tabs" style="margin:0"></div></div>
+<div class="grid" id="grid"></div>
+<p class="note">Remove anything you haven't used yet and add the rest of your stack.</p>
+</div></section>
+
+<style>
+.certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cc{padding:24px;display:flex;flex-direction:column;gap:12px}
+.badge{width:64px;height:64px;border-radius:16px;background:var(--grad);display:grid;place-items:center;color:#09090d;font:800 15px Sora,sans-serif}
+.cc h3{font-size:18px}
+.cc p{margin:0;color:var(--mute);font-size:14.5px}
+.cc em{font-style:normal;align-self:start;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--edge)}
+#resume{padding:28px clamp(24px,4vw,48px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;margin-top:40px;background:linear-gradient(110deg,color-mix(in srgb,var(--c1) 18%,transparent),color-mix(in srgb,var(--c2) 18%,transparent))}
+#resume h3{font-size:24px}
+#resume p{margin:6px 0 0;color:var(--mute)}
+@media(max-width:900px){.certs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="certs"><div class="wrap">
+<div class="head rv"><div><span class="kick">Certificates & badges</span><h2>Always <span class="gt">learning</span></h2></div></div>
+<div class="certs">
+<div class="cc glass rv"><div class="badge">AWS</div><h3>AWS Certified Solutions Architect – Associate</h3><p>Amazon Web Services · SAA-C03</p><em style="color:#fbbf24">In preparation</em></div>
+<div class="cc glass rv"><div class="badge">+</div><h3>Add a certificate</h3><p>Issuer · Year</p><em>Completed</em></div>
+<div class="cc glass rv"><div class="badge">+</div><h3>Add a seminar or training</h3><p>Organizer · Date</p><em>Attended</em></div>
+</div>
+<div class="glass rv" id="resume"><div><h3>Want the full picture?</h3><p>Download my resume for my complete education, skills and projects.</p></div><a class="btn p" href="resume.pdf">Download Resume</a></div>
+</div></section>
+
+<style>
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,64px);align-items:start}
+.info{display:grid;gap:12px;margin-top:28px}
+.info div{padding:16px 18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.info b{color:var(--mute);font-weight:500;font-size:14px}
+.info span{font-weight:600;overflow-wrap:anywhere}
+form{padding:clamp(22px,3vw,34px);display:grid;gap:16px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+input,textarea{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:color-mix(in srgb,var(--bg) 60%,transparent);border:1px solid var(--edge);border-radius:12px;padding:13px 14px}
+textarea{min-height:140px;resize:vertical}
+#sent{margin:0;color:var(--c1);font-size:14.5px;min-height:1.4em}
+footer{border-top:1px solid var(--edge);padding:30px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+@media(max-width:860px){.contact{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="contact"><div class="wrap contact">
+<div class="rv">
+<span class="kick">Open for OJT</span>
+<h2>Let's build something <span class="gt">that ships.</span></h2>
+<p class="sub">Looking for an OJT or internship in software development, systems analysis or cloud. Send a message and I'll get back to you.</p>
+<div class="info">
+<div class="glass"><b>Email</b><span id="mail">nielsenguillo123@gmail.com</span></div>
+<div class="glass"><b>Phone</b><span>+63 956 658 1926</span></div>
+<div class="glass"><b>Location</b><span>Batangas, Philippines</span></div>
+</div>
+</div>
+<form class="glass rv" id="form">
+<label>Name<input id="fn" name="name" required autocomplete="name"></label>
+<label>Email<input id="fe" name="email" type="email" required autocomplete="email"></label>
+<label>Message<textarea id="fm" name="message" required></textarea></label>
+<button class="btn p" type="submit">Send Message</button>
+<p id="sent" aria-live="polite"></p>
+</form>
+</div></section>
+<footer><div class="wrap"><span>© 2026 Nielsen Guillo · BSIT 4-3, University of Batangas</span><span><a href="#">GitHub</a> · <a href="#">LinkedIn</a> · <a href="#">Facebook</a></span></div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+
+// projects
+const art={
+ game:'<svg viewBox="0 0 320 200"><defs><linearGradient id="a1" x1="0" x2="1"><stop stop-color="#0e7490"/><stop offset="1" stop-color="#9d174d"/></linearGradient></defs><rect width="320" height="200" fill="url(#a1)"/><path d="M0 150 L60 110 L110 140 L170 90 L240 130 L320 100 V200 H0Z" fill="#09090d" opacity=".55"/><rect x="128" y="70" width="64" height="48" fill="#f2f2f5"/><path d="M120 72 L160 44 L200 72Z" fill="#f472b6"/><rect x="152" y="96" width="16" height="22" fill="#0e7490"/><circle cx="262" cy="42" r="14" fill="#fde68a"/><g fill="#f2f2f5" opacity=".9"><rect x="40" y="160" width="14" height="14" rx="2"/><rect x="60" y="160" width="14" height="14" rx="2"/><rect x="80" y="160" width="14" height="14" rx="2"/></g></svg>',
+ sys:'<svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#0f172a"/><g fill="none" stroke="#22d3ee" stroke-width="2" stroke-dasharray="5 4"><path d="M90 100H140M180 100H230M160 80V45M160 120V155"/></g><g font-family="Sora" font-size="11" font-weight="700" text-anchor="middle"><rect x="120" y="78" width="80" height="44" rx="22" fill="#f472b6"/><text x="160" y="104" fill="#09090d">Smart-Pass</text><rect x="20" y="82" width="70" height="36" rx="6" fill="#f2f2f5"/><text x="55" y="104" fill="#09090d">Tourist</text><rect x="230" y="82" width="70" height="36" rx="6" fill="#f2f2f5"/><text x="265" y="104" fill="#09090d">Admin</text><rect x="125" y="14" width="70" height="30" rx="6" fill="#22d3ee"/><text x="160" y="33" fill="#09090d">Payment</text><rect x="125" y="156" width="70" height="30" rx="6" fill="#22d3ee"/><text x="160" y="175" fill="#09090d">Database</text></g></svg>',
+ web:'<svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#111118"/><circle cx="70" cy="40" r="90" fill="#22d3ee" opacity=".25"/><circle cx="270" cy="170" r="90" fill="#f472b6" opacity=".25"/><rect x="50" y="30" width="220" height="140" rx="10" fill="#1b1b24" stroke="#ffffff22"/><circle cx="66" cy="44" r="4" fill="#f472b6"/><circle cx="80" cy="44" r="4" fill="#fbbf24"/><circle cx="94" cy="44" r="4" fill="#34d399"/><rect x="70" y="70" width="110" height="14" rx="4" fill="#f2f2f5"/><rect x="70" y="92" width="80" height="8" rx="4" fill="#a1a1b0"/><rect x="70" y="118" width="54" height="20" rx="10" fill="#22d3ee"/><circle cx="220" cy="105" r="30" fill="none" stroke="#f472b6" stroke-width="3" stroke-dasharray="8 6"/></svg>'
+};
+const projects=[
+ {s:'Thesis',d:'#22d3ee',a:'sys',t:'Anilao Smart-Pass System',p:'A smart-pass system for Anilao, documented through system analysis and data flow modeling for my thesis.',f:['Level 0 context diagram','Level 1 data flow diagram','Thesis documentation and presentation'],k:['Systems analysis','DFD','Documentation']},
+ {s:'Completed',d:'#34d399',a:'web',t:'Personal Portfolio',p:'This website: an animated, responsive portfolio coded by hand and deployed with continuous delivery.',f:['Interactive terminal and scroll animations','Responsive on phones and desktops','Versioned on GitHub, hosted on Vercel'],k:['HTML','CSS','JavaScript','Vercel']}
+];
+$('proj').innerHTML=projects.map(x=>`<article class="pc glass rv"><div class="shot">${art[x.a]}<span class="status" style="--d:${x.d}">${esc(x.s)}</span></div><div class="pb"><h3>${esc(x.t)}</h3><p>${esc(x.p)}</p><ul>${x.f.map(f=>`<li>${esc(f)}</li>`).join('')}</ul><div class="tags">${x.k.map(k=>`<span>${esc(k)}</span>`).join('')}</div></div></article>`).join('');
+
+// stack
+const stack=[
+ ['C#','C#','Languages','Object-oriented programming'],['JS','JavaScript','Languages','Web interactivity'],['HT','HTML5','Web','Page structure'],['CS','CSS3','Web','Layout & animation'],['PY','Python','Languages','Scripting'],['SQL','MySQL','Data','Databases'],
+ ['AWS','AWS','Cloud','Cloud services'],['V','Vercel','Cloud','Hosting'],['G','Git','Tools','Version control'],['GH','GitHub','Tools','Code hosting'],['VS','VS Code','Tools','Editor'],['DFD','Systems analysis','Data','DFDs & modeling']
+];
+const cats=['All',...new Set(stack.map(s=>s[2]))];
+$('tabs').innerHTML=cats.map((c,i)=>`<button type="button" class="${i?'':'on'}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+$('grid').innerHTML=stack.map(s=>`<div class="tk glass" data-c="${esc(s[2])}"><i>${esc(s[0])}</i><b>${esc(s[1])}</b><span>${esc(s[3])}</span></div>`).join('');
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ for(const x of $('tabs').children)x.classList.toggle('on',x===b);
+ for(const t of $('grid').children)t.classList.toggle('off',b.dataset.c!=='All'&&t.dataset.c!==b.dataset.c)});
+
+// interactive terminal
+const out=$('tout'),tin=$('tin');
+const line=(h,c='')=>{const p=document.createElement('p');if(c)p.className=c;p.innerHTML=h;out.appendChild(p);out.scrollTop=out.scrollHeight};
+const go=id=>document.getElementById(id)?.scrollIntoView({behavior:still?'auto':'smooth'});
+const cmds={
+ help:()=>['Available commands:',...Object.keys(cmds).map(k=>`  <span class="hl">${k.padEnd(9)}</span><span class="dim">${desc[k]}</span>`)],
+ whoami:()=>['<span class="ok">Nielsen Guillo</span>','BS Information Technology · 4th year, section 4-3','University of Batangas · Batangas, Philippines'],
+ skills:()=>['<span class="hl">languages</span>  C#, JavaScript, HTML, CSS, Python','<span class="hl">cloud</span>      AWS, Vercel','<span class="hl">tools</span>      Git, GitHub, VS Code','<span class="hl">analysis</span>   Data flow diagrams, system design'],
+ projects:()=>{setTimeout(()=>go('projects'),700);return projects.map(p=>`<span class="ok">●</span> ${esc(p.t)} <span class="dim">[${esc(p.s)}]</span>`).concat(['<span class="dim">→ scrolling to projects…</span>'])},
+ certs:()=>['<span class="hl">◐</span> AWS Certified Solutions Architect – Associate <span class="dim">[in preparation]</span>'],
+ ojt:()=>['<span class="ok">status: OPEN</span>','Looking for an OJT in software dev, systems analysis or cloud.','Run <span class="hl">contact</span> to reach me.'],
+ contact:()=>{setTimeout(()=>go('contact'),700);return['email   '+esc($('mail').textContent),'<span class="dim">→ opening contact section…</span>']},
+ coffee:()=>['☕ brewing… done. Fuel level: 100%. Ready to code.'],
+ clear:()=>{out.innerHTML='';return[]}
+};
+const desc={help:'list commands',whoami:'who I am',skills:'my tech stack',projects:'what I have built',certs:'certifications',ojt:'internship status',contact:'get in touch',coffee:'try it',clear:'clear the screen'};
+const run=raw=>{const c=raw.trim().toLowerCase();line(`<span class="pr">❯</span> ${esc(raw)}`);if(!c)return;
+ const f=cmds[c];(f?f():[`command not found: ${esc(c)}. Try <span class="hl">help</span>`]).forEach(l=>line(l))};
+$('chips2').innerHTML=['whoami','skills','projects','ojt','contact'].map(c=>`<button type="button">${c}</button>`).join('');
+$('chips2').addEventListener('click',e=>{const b=e.target.closest('button');if(b)run(b.textContent)});
+$('tform').addEventListener('submit',e=>{e.preventDefault();run(tin.value);tin.value=''});
+const boot=async()=>{const wait=ms=>new Promise(r=>setTimeout(r,still?0:ms));
+ line('<span class="dim">Last login: '+new Date().toDateString()+' on ttys001</span>');await wait(500);
+ for(const cmd of['whoami','skills']){const p=document.createElement('p');p.innerHTML='<span class="pr">❯</span> ';out.appendChild(p);
+  for(const ch of cmd){p.innerHTML+=ch;await wait(70)}await wait(250);cmds[cmd]().forEach(l=>line(l));await wait(600)}
+ line('<span class="dim">Type</span> <span class="hl">help</span> <span class="dim">or tap a command below.</span>')};
+boot();
+
+// typing
+const roles=['Software Developer','Web Developer','Cloud Enthusiast','Systems Analyst'];
+if(!still){let r=0,c=roles[0].length,del=true;const el=$('type');
+ const step=()=>{if(del){c--;el.textContent=roles[r].slice(0,c);if(c===0){del=false;r=(r+1)%roles.length}}
+ else{c++;el.textContent=roles[r].slice(0,c);if(c===roles[r].length){del=true;return setTimeout(step,1800)}}
+ setTimeout(step,del?45:80)};
+ setTimeout(step,2200)}
+
+// reveal + counters
+const count=el=>{const n=+el.dataset.n;if(still){el.textContent=n;return}let i=0;const go=()=>{i++;el.textContent=Math.round(n*i/40);if(i<40)requestAnimationFrame(go)};go()};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(count);io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
+
+// card tilt
+if(!still&&matchMedia('(hover:hover)').matches)document.querySelectorAll('.pc').forEach(c=>{
+ c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-4px)`});
+ c.addEventListener('pointerleave',()=>{c.style.transform=''})});
+
+// nav state, progress, active link
+const links=[...$('links').children];
+const onScroll=()=>{const h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';$('nav').classList.toggle('s',h.scrollTop>20);
+ let cur='home';for(const a of links){const s=document.querySelector(a.getAttribute('href'));if(s&&s.getBoundingClientRect().top<140)cur=s.id}
+ links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+// contact form: opens the visitor's email app
+$('form').addEventListener('submit',e=>{e.preventDefault();
+ const to=$('mail').textContent.trim(),sub=encodeURIComponent('OJT inquiry from '+$('fn').value),body=encodeURIComponent($('fm').value+'\n\n'+$('fn').value+' ('+$('fe').value+')');
+ $('sent').textContent='Opening your email app… If nothing happens, email '+to+' directly.';
+ location.href=`mailto:${to}?subject=${sub}&body=${body}`;e.target.reset()});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
