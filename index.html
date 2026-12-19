@@ -24,7 +24,11 @@ section{padding:clamp(70px,9vw,120px) 0;position:relative}
 .sub{color:var(--mute);max-width:56ch;margin:14px 0 0}
 .glass{background:var(--glass);border:1px solid var(--edge);border-radius:20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--edge);background:var(--glass);color:var(--ink);cursor:pointer;transition:transform .2s,box-shadow .2s;font-family:inherit}
-.btn.p{background:var(--grad);border:0;color:#09090d;box-shadow:0 10px 30px -10px var(--c2)}
+.btn.p{background:var(--grad);border:0;color:#09090d;box-shadow:0 10px 30px -10px var(--c2);position:relative;overflow:hidden;isolation:isolate}
+.btn.p::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:shine 3.5s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.burst{position:absolute;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle,#fff 0,var(--c1) 35%,transparent 70%);transform:translate(-50%,-50%) scale(0);animation:burst .8s ease-out forwards;pointer-events:none;z-index:-1}
+@keyframes burst{to{transform:translate(-50%,-50%) scale(32);opacity:0}}
 .btn:hover{transform:translateY(-2px)}
 a:focus-visible,.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--c1);outline-offset:3px}
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
@@ -190,6 +194,13 @@ nav .btn{min-height:42px;padding:0 18px}
 
 <style>
 .certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.certs{position:relative}
+#certs.lit .certs::after{content:"";position:absolute;inset:-30px;pointer-events:none;border-radius:28px;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.16) 46%,color-mix(in srgb,var(--c1) 40%,transparent) 50%,color-mix(in srgb,var(--c2) 30%,transparent) 54%,transparent 70%);background-size:260% 100%;animation:sweep 1.5s ease-out forwards;mix-blend-mode:screen}
+@keyframes sweep{from{background-position:120% 0}to{background-position:-60% 0}}
+#certs.lit .bd{animation:glow 1.8s ease-out both;animation-delay:calc(var(--i,0)*110ms)}
+@keyframes glow{0%{box-shadow:none}35%{box-shadow:0 0 36px 4px color-mix(in srgb,var(--c1) 65%,transparent),0 0 90px 12px color-mix(in srgb,var(--c2) 35%,transparent);border-color:var(--c1)}100%{box-shadow:none}}
+#certs.lit .bd img{animation:pop 1.2s ease-out both;animation-delay:calc(var(--i,0)*110ms)}
+@keyframes pop{40%{transform:scale(1.12);filter:drop-shadow(0 0 24px var(--c1)) brightness(1.25)}}
 .bd{padding:24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;text-decoration:none;transition:transform .3s,border-color .3s,box-shadow .3s}
 .bd:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--c1) 50%,transparent);box-shadow:0 24px 50px -28px var(--c2)}
 .bd img,.bd .badge{width:110px;height:110px;object-fit:contain;filter:drop-shadow(0 10px 20px rgba(0,0,0,.35));transition:transform .4s}
@@ -269,8 +280,8 @@ const badges=[
  ['Linux Unhatched','Cisco','2024-11-22','47bf17e0-435f-4c69-b7ab-f580d11cff1a','https://images.credly.com/images/f25ec9d4-c59d-49b9-944a-f160012e81cd/image.png','LX']
 ];
 const fmt=d=>{const[y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString('en-US',{month:'short',year:'numeric'})};
-$('badges').innerHTML=badges.map(([t,o,d,id,img,ini])=>`<a class="bd glass rv" href="https://www.credly.com/badges/${esc(id)}" target="_blank" rel="noopener"><img src="${esc(img)}" alt="${esc(t)} badge" loading="lazy" onerror="this.outerHTML='<div class=&quot;badge&quot;>${esc(ini)}</div>'"><h3>${esc(t)}</h3><p>${esc(o)} · ${esc(fmt(d))}</p><em>Verify on Credly ↗</em></a>`).join('')
- +`<div class="bd glass rv"><div class="badge">AWS</div><h3>AWS Certified Solutions Architect – Associate</h3><p>Amazon Web Services · SAA-C03</p><em style="color:#fbbf24">In preparation</em></div>`;
+$('badges').innerHTML=badges.map(([t,o,d,id,img,ini],i)=>`<a class="bd glass rv" style="--i:${i}" href="https://www.credly.com/badges/${esc(id)}" target="_blank" rel="noopener"><img src="${esc(img)}" alt="${esc(t)} badge" loading="lazy" onerror="this.outerHTML='<div class=&quot;badge&quot;>${esc(ini)}</div>'"><h3>${esc(t)}</h3><p>${esc(o)} · ${esc(fmt(d))}</p><em>Verify on Credly ↗</em></a>`).join('')
+ +`<div class="bd glass rv" style="--i:7"><div class="badge">AWS</div><h3>AWS Certified Solutions Architect – Associate</h3><p>Amazon Web Services · SAA-C03</p><em style="color:#fbbf24">In preparation</em></div>`;
 
 // stack
 const stack=[
@@ -347,6 +358,13 @@ const roles=['Software Developer','Web Developer','Game Developer','Systems Anal
  const draw=w=>{el.classList.remove('out','go');void el.offsetWidth;el.classList.add('go');el.innerHTML=[...w].map((ch,i)=>`<i style="animation-delay:${i*35}ms">${ch===' '?'&nbsp;':esc(ch)}</i>`).join('')};
  if(!still){draw(roles[0]);
  setInterval(()=>{el.classList.add('out');setTimeout(()=>{r=(r+1)%roles.length;draw(roles[r])},450)},3000)}}
+
+// light effect: burst on the button, then the badges light up
+{const certs=$('certs');
+ const light=()=>{certs.classList.remove('lit');void certs.offsetWidth;certs.classList.add('lit');clearTimeout(light.t);light.t=setTimeout(()=>certs.classList.remove('lit'),2800)};
+ document.querySelectorAll('a[href="#certs"]').forEach(a=>a.addEventListener('click',e=>{
+  if(a.classList.contains('btn')){const r=a.getBoundingClientRect(),b=document.createElement('span');b.className='burst';b.style.left=(e.clientX-r.left||r.width/2)+'px';b.style.top=(e.clientY-r.top||r.height/2)+'px';a.appendChild(b);setTimeout(()=>b.remove(),900)}
+  if(!still)setTimeout(light,750)}));}
 
 // reveal + counters
 const count=el=>{const n=+el.dataset.n;if(still){el.textContent=n;return}let i=0;const go=()=>{i++;el.textContent=Math.round(n*i/40);if(i<40)requestAnimationFrame(go)};go()};
